@@ -134,10 +134,10 @@ input {
     <div class="page" id="page2">
         <div class="progress">Question 2 of 4</div>
         <h1>What is your birthday?</h1>
-        <p>Enter your birthday in MM/DD/YYYY format.</p>
+        <p>Enter your birthday in MM/DD format.</p>
 
-        <input id="birthday" placeholder="MM/DD/YYYY"
-               type="text" maxlength="10">
+        <input id="birthday" placeholder="MM/DD"
+               type="text" maxlength="5">
 
         <button onclick="checkBirthday()">Next ➜</button>
 
@@ -202,7 +202,7 @@ function checkBirthday() {
     const answer = document.getElementById("birthday")
         .value.trim();
 
-    if (answer === "04/07/1997") {
+    if (answer === "04/07") {
         go(3);
     } else {
         wrong(2);
