@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Someone Special 💖</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+    overflow: hidden;
+}
+
+.container {
+    background: rgba(255,255,255,0.95);
+    padding: 35px 25px;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+    z-index: 1;
+}
+
+h1 {
+    color: #e75480;
+    font-size: 26px;
+}
+
+p {
+    color: #555;
+    line-height: 1.5;
+}
+
+button {
+    background: #ff5c8a;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    font-size: 17px;
+    margin: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #e63870;
+    transform: scale(1.05);
+}
+
+input {
+    width: 90%;
+    padding: 13px;
+    border: 2px solid #ffb6c9;
+    border-radius: 12px;
+    font-size: 18px;
+    text-align: center;
+    margin: 10px 0;
+}
+
+.page {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+.error {
+    color: #d32f2f;
+    font-size: 14px;
+}
+
+.progress {
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.heart {
+    font-size: 65px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.2); }
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: float 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- QUESTION 1 -->
+    <div class="page active" id="page1">
+        <div class="progress">Question 1 of 4</div>
+        <div class="heart">💖</div>
+        <h1>What is your gender?</h1>
+
+        <button onclick="wrong(1)">Man</button>
+        <button onclick="go(2)">Woman</button>
+
+        <p class="error" id="error1"></p>
+    </div>
+
+    <!-- QUESTION 2 -->
+    <div class="page" id="page2">
+        <div class="progress">Question 2 of 4</div>
+        <h1>What is your birthday?</h1>
+        <p>Enter your birthday in MM/DD/YYYY format.</p>
+
+        <input id="birthday" placeholder="MM/DD/YYYY"
+               type="text" maxlength="10">
+
+        <button onclick="checkBirthday()">Next ➜</button>
+
+        <p class="error" id="error2"></p>
+    </div>
+
+    <!-- QUESTION 3 -->
+    <div class="page" id="page3">
+        <div class="progress">Question 3 of 4</div>
+        <h1>Oh, so your name is Hazel? 🤭</h1>
+
+        <button onclick="go(4)">Yes</button>
+        <button onclick="wrong(3)">No</button>
+
+        <p class="error" id="error3"></p>
+    </div>
+
+    <!-- QUESTION 4 -->
+    <div class="page" id="page4">
+        <div class="progress">Question 4 of 4</div>
+        <h1>To confirm, what is your surname?</h1>
+
+        <input id="surname" placeholder="Enter your surname"
+               type="text">
+
+        <button onclick="checkSurname()">Confirm 💌</button>
+
+        <p class="error" id="error4"></p>
+    </div>
+
+    <!-- FINAL RESULT -->
+    <div class="page" id="page5">
+        <div class="heart">💖</div>
+
+        <h1>Oh, so you're the one Russell is talking about!</h1>
+
+        <h1>Hi, beautiful! 🥰</h1>
+
+        <p>✨ Mystery solved! ✨</p>
+
+        <button onclick="location.reload()">Start Again</button>
+    </div>
+
+</div>
+
+<script>
+function go(page) {
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    document.getElementById("page" + page)
+        .classList.add("active");
+}
+
+function wrong(page) {
+    document.getElementById("error" + page).textContent =
+        "Hmm, not quite. Try again! 🤭";
+}
+
+function checkBirthday() {
+    const answer = document.getElementById("birthday")
+        .value.trim();
+
+    if (answer === "04/07/1997") {
+        go(3);
+    } else {
+        wrong(2);
+    }
+}
+
+function checkSurname() {
+    const answer = document.getElementById("surname")
+        .value.trim().toLowerCase();
+
+    if (answer === "mamisay") {
+        go(5);
+        startHearts();
+    } else {
+        wrong(4);
+    }
+}
+
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+
+        heart.className = "floating";
+        heart.textContent = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
